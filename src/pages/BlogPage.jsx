@@ -8,11 +8,11 @@ import CtaBanner from '../components/CtaBanner';
 
 const BLOG_CATEGORIES = [
   'All Articles',
-  'Design Trends',
-  'Interior Tips',
-  'Architecture & Styling',
-  'Colour & Materials',
-  'Building Advisory',
+  'Market Insights',
+  'Legal & Titles',
+  'Investment Strategy',
+  'Buyer Guide',
+  'Commercial',
 ];
 
 export default function BlogPage() {
@@ -32,14 +32,14 @@ export default function BlogPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6B5B4D] mb-3">
-              THE TIMEGOLD JOURNAL
+              THE NEWAGE JOURNAL
             </p>
             <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-medium text-[#302820] leading-[1.08] max-w-3xl mb-5">
-              Design Perspectives, Building Guides &amp; Material Wisdom
+              Market Insights, Property Guides &amp; Investment Strategy
             </h1>
             <p className="text-base sm:text-lg text-[#5A4D41] max-w-2xl leading-relaxed">
-              Practical insights from our Lagos architectural and interior decoration studio on
-              crafting calmer, longer-lasting spaces.
+              Practical intelligence from our Lagos real estate advisory desk on property
+              titles, rental yields, and high-growth residential and commercial corridors.
             </p>
           </Reveal>
         </div>

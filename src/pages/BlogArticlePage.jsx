@@ -95,10 +95,10 @@ export default function BlogArticlePage() {
           <div className="bg-[#FFFFFF] rounded-2xl border border-[#E8DFD3] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A58F79] mb-1">
-                PLANNING A PROJECT IN LAGOS?
+                EXPLORING LAGOS REAL ESTATE?
               </p>
               <h3 className="font-serif-display text-2xl font-semibold text-[#302820]">
-                Speak with a TIMEGOLD Specialist
+                Speak with a Newage Property Advisor
               </h3>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
@@ -110,7 +110,7 @@ export default function BlogArticlePage() {
               </Link>
               <a
                 href={getWhatsAppUrl(
-                  `Hello TIMEGOLD, I read "${article.title}" and would like to discuss my space.`
+                  `Hello Newage Home Property Investment, I read "${article.title}" and would like to discuss property opportunities.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

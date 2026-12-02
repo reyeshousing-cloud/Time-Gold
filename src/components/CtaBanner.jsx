@@ -5,16 +5,16 @@ import ImageWithFallback from './ImageWithFallback';
 import { Reveal } from './Reveal';
 
 export default function CtaBanner({
-  heading = 'Ready to Transform Your Space?',
-  subtext = "Let's bring your dream building and interior design ideas to life.",
-  image = IMAGES.luxuryVilla,
+  heading = 'Ready to Secure Your Next Property?',
+  subtext = 'Speak with our Lagos real estate advisors to schedule a private viewing, verify a title, or explore investment opportunities.',
+  image = IMAGES.waterfrontTowers,
 }) {
   return (
     <section className="relative overflow-hidden bg-[#302820]">
       <div className="absolute inset-0">
         <ImageWithFallback
           src={image}
-          alt="Luxury architectural interior and villa by TIMEGOLD"
+          alt="Luxury residential development by Newage Home Property Investment"
           className="w-full h-full object-cover opacity-50"
         />
         <div
@@ -26,7 +26,7 @@ export default function CtaBanner({
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C2A5] mb-4">
-            Start Your Commission
+            Schedule A Consultation
           </p>
           <h2 className="font-serif-display text-3xl sm:text-5xl font-medium text-[#F8F5F0] leading-[1.12] mb-5">
             {heading}
@@ -39,7 +39,7 @@ export default function CtaBanner({
               to="/contact"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#F8F5F0] text-[#302820] text-sm font-semibold hover:bg-[#D8C2A5] transition-colors whitespace-nowrap"
             >
-              <span>Start Your Project</span>
+              <span>Book a Private Viewing</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a

@@ -88,12 +88,12 @@ export default function ServiceDetailPage() {
                   to={`/contact?service=${encodeURIComponent(service.title)}`}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#302820] text-[#F8F5F0] text-sm font-semibold hover:bg-[#463B30] transition-colors"
                 >
-                  <span>Request a Quote</span>
+                  <span>Schedule Consultation</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href={getWhatsAppUrl(
-                    `Hello TIMEGOLD, I would like to enquire about your ${service.title} service.`
+                    `Hello Newage Home Property Investment, I would like to enquire about your ${service.title} service.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -174,17 +174,17 @@ export default function ServiceDetailPage() {
           <div className="flex items-end justify-between mb-10">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A58F79] mb-2">
-                SELECTED COMMISSIONS
+                FEATURED LISTINGS
               </p>
               <h2 className="font-serif-display text-3xl font-medium text-[#302820]">
-                Related Projects
+                Featured Properties
               </h2>
             </div>
             <Link
-              to="/projects"
+              to="/properties"
               className="text-sm font-semibold text-[#302820] hover:text-[#6B5B4D] inline-flex items-center gap-1.5"
             >
-              <span>All Projects</span>
+              <span>All Properties</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -193,7 +193,7 @@ export default function ServiceDetailPage() {
             {featuredProjects.map((project) => (
               <Link
                 key={project.slug}
-                to={`/projects/${project.slug}`}
+                to={`/properties/${project.slug}`}
                 className="group bg-[#F8F5F0] rounded-xl border border-[#E8DFD3] overflow-hidden block"
               >
                 <div className="aspect-[16/10] overflow-hidden">
@@ -205,7 +205,7 @@ export default function ServiceDetailPage() {
                 </div>
                 <div className="p-6">
                   <p className="text-xs text-[#6B5B4D] mb-1">
-                    {project.location} · {project.category}
+                    {project.location} · {project.price}
                   </p>
                   <h3 className="font-serif-display text-2xl font-semibold text-[#302820]">
                     {project.title}
@@ -217,7 +217,7 @@ export default function ServiceDetailPage() {
 
           <div className="pt-10 border-t border-[#E8DFD3]">
             <h3 className="font-serif-display text-2xl font-medium text-[#302820] mb-6">
-              Explore More TIMEGOLD Services
+              Explore More Newage Home Property Investment Services
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {relatedServices.map((rel) => (

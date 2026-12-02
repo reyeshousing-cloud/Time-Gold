@@ -6,7 +6,16 @@ import ImageWithFallback from '../components/ImageWithFallback';
 import { PageTransition, Reveal } from '../components/Reveal';
 import CtaBanner from '../components/CtaBanner';
 
-const CATEGORIES = ['All Services', 'Interiors', 'Construction', 'Finishing', 'Advisory'];
+const CATEGORIES = [
+  'All Services',
+  'Brokerage',
+  'Investment',
+  'Development',
+  'Commercial',
+  'Leasing',
+  'Advisory',
+  'Management',
+];
 
 export default function ServicesPage() {
   const [selectedCategory, setSelectedCategory] = useState('All Services');
@@ -23,14 +32,14 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6B5B4D] mb-3">
-              OUR CAPABILITIES
+              REAL ESTATE &amp; ADVISORY
             </p>
             <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-medium text-[#302820] leading-[1.08] max-w-3xl mb-5">
-              Building &amp; Interior Decoration Services Crafted for Distinction
+              Property Investment &amp; Real Estate Services Built on Trust
             </h1>
             <p className="text-base sm:text-lg text-[#5A4D41] max-w-2xl leading-relaxed">
-              From structural building construction to bespoke interior styling, ceiling POP
-              craftsmanship, and turnkey office fit-outs across Lagos, Nigeria.
+              From verified home acquisitions and title searches to residential estate
+              development, commercial leasing, and asset management across Lagos, Nigeria.
             </p>
           </Reveal>
         </div>
@@ -45,7 +54,7 @@ export default function ServicesPage() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   selectedCategory === category
                     ? 'bg-[#302820] text-[#F8F5F0]'
                     : 'text-[#6B5B4D] hover:text-[#302820]'
@@ -56,7 +65,8 @@ export default function ServicesPage() {
             ))}
           </div>
           <p className="text-xs text-[#6B5B4D] tabular-nums">
-            Showing {visibleServices.length} specialized services
+            Showing {visibleServices.length} specialized service
+            {visibleServices.length === 1 ? '' : 's'}
           </p>
         </div>
 
@@ -64,7 +74,10 @@ export default function ServicesPage() {
           {visibleServices.map((service, index) => (
             <Reveal key={service.slug} delay={Math.min(index * 0.05, 0.2)}>
               <div className="group bg-[#FFFFFF] rounded-2xl border border-[#E8DFD3] overflow-hidden flex flex-col h-full hover:shadow-[0_14px_36px_-14px_rgba(48,40,32,0.12)] transition-shadow duration-300">
-                <Link to={`/services/${service.slug}`} className="aspect-[16/10] overflow-hidden bg-[#F2EAE0] block">
+                <Link
+                  to={`/services/${service.slug}`}
+                  className="aspect-[16/10] overflow-hidden bg-[#F2EAE0] block"
+                >
                   <ImageWithFallback
                     src={service.image}
                     alt={service.title}
@@ -75,7 +88,7 @@ export default function ServicesPage() {
                   <div className="flex items-center gap-2 text-xs text-[#A58F79] font-medium mb-2">
                     <span>{service.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Typical Timeline: {service.timeline}</span>
+                    <span>Timeline: {service.timeline}</span>
                   </div>
                   <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#302820] mb-3">
                     <Link
@@ -105,10 +118,10 @@ export default function ServicesPage() {
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                     <Link
-                      to="/contact"
+                      to={`/contact?service=${encodeURIComponent(service.title)}`}
                       className="text-xs font-medium text-[#6B5B4D] hover:text-[#302820] underline underline-offset-4"
                     >
-                      Request Quote
+                      Book Consultation
                     </Link>
                   </div>
                 </div>

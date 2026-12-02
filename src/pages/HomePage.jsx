@@ -1,17 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Award,
-  Hammer,
-  Compass,
-  Clock,
-  ArrowRight,
   ShieldCheck,
-  Sparkles,
+  MapPin,
+  TrendingUp,
+  KeyRound,
+  ArrowRight,
   Users,
-  Ruler,
+  FileCheck2,
   HeartHandshake,
-  CalendarCheck,
   ChevronLeft,
   ChevronRight,
   Quote,
@@ -22,7 +19,7 @@ import {
   TRUST_BENEFITS,
   SERVICES,
   PROJECTS,
-  INTERIOR_STYLES,
+  PROPERTY_CATEGORIES,
   WHY_CHOOSE_US,
   SAMPLE_TESTIMONIALS,
 } from '../data/siteData';
@@ -32,35 +29,35 @@ import AnimatedCounter from '../components/AnimatedCounter';
 import CtaBanner from '../components/CtaBanner';
 
 const BENEFIT_ICONS = {
-  Award,
-  Hammer,
-  Compass,
-  Clock,
+  ShieldCheck,
+  MapPin,
+  TrendingUp,
+  KeyRound,
 };
 
 const WHY_ICONS = {
   ShieldCheck,
-  Sparkles,
+  TrendingUp,
   Users,
-  Ruler,
+  FileCheck2,
   HeartHandshake,
-  CalendarCheck,
+  KeyRound,
 };
 
-const PROJECT_FILTERS = [
-  'All Projects',
+const PROPERTY_FILTERS = [
+  'All Properties',
   'Residential',
   'Commercial',
-  'Interior Design',
-  'Building Projects',
+  'Waterfront',
+  'Investment',
 ];
 
 export default function HomePage() {
-  const [activeFilter, setActiveFilter] = useState('All Projects');
+  const [activeFilter, setActiveFilter] = useState('All Properties');
   const [testimonialIdx, setTestimonialIdx] = useState(0);
 
-  const filteredProjects =
-    activeFilter === 'All Projects'
+  const filteredProperties =
+    activeFilter === 'All Properties'
       ? PROJECTS
       : PROJECTS.filter(
           (p) => p.category === activeFilter || p.filterTags.includes(activeFilter)
@@ -86,13 +83,13 @@ export default function HomePage() {
       <section className="relative min-h-[580px] lg:min-h-[680px] flex items-center bg-[#302820] overflow-hidden">
         <div className="absolute inset-0">
           <ImageWithFallback
-            src={IMAGES.heroLiving}
-            alt="Luxury cream bouclé living room designed by TIMEGOLD in Lagos"
+            src={IMAGES.heroEstate}
+            alt="Luxury residential estate in Ikoyi Lagos curated by Newage Home Property Investment"
             loading="eager"
             className="w-full h-full object-cover object-center"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-[#302820]/82 via-[#302820]/50 to-[#302820]/10"
+            className="absolute inset-0 bg-gradient-to-r from-[#302820]/84 via-[#302820]/54 to-[#302820]/14"
             aria-hidden="true"
           />
         </div>
@@ -100,30 +97,31 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="max-w-xl lg:max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C2A5] mb-4">
-              Lagos, Nigeria · Architecture &amp; Interior Design
+              Lagos, Nigeria · Real Estate &amp; Property Investment
             </p>
             <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[62px] font-medium text-[#F8F5F0] leading-[1.08] tracking-tight mb-6">
-              Transform Your Space.
+              Acquire Prime Homes.
               <br />
-              Elevate Your Lifestyle.
+              Build Lasting Wealth.
             </h1>
             <p className="text-base sm:text-lg text-[#F2EAE0]/92 leading-relaxed mb-9 max-w-lg">
-              From stunning interior designs to exceptional building finishes, we transform
-              ordinary spaces into extraordinary environments.
+              From verified residential estates and waterfront apartments to high-yield
+              commercial developments, we connect discerning buyers and investors with premier
+              Lagos real estate.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                to="/services"
+                to="/properties"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#F8F5F0] text-[#302820] text-sm font-semibold hover:bg-[#D8C2A5] transition-colors whitespace-nowrap"
               >
-                <span>Explore Our Services</span>
+                <span>Explore Properties</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                to="/projects"
+                to="/services"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg border border-[#F8F5F0]/70 bg-[#302820]/35 backdrop-blur-xs text-[#F8F5F0] text-sm font-medium hover:bg-[#F8F5F0]/15 transition-colors whitespace-nowrap"
               >
-                <span>View Our Projects</span>
+                <span>Our Services</span>
               </Link>
             </div>
           </div>
@@ -161,7 +159,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* 3. SERVICES SECTION */}
+      {/* 3. REAL ESTATE SERVICES SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -170,7 +168,7 @@ export default function HomePage() {
                 WHAT WE DO
               </p>
               <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium text-[#302820] leading-tight">
-                Exceptional Services For Every Space
+                Real Estate &amp; Investment Services
               </h2>
             </div>
             <Link
@@ -218,26 +216,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. OUR PROJECTS / PORTFOLIO */}
+      {/* 4. FEATURED PROPERTIES / LISTINGS */}
       <section className="bg-[#FFFFFF] border-y border-[#E8DFD3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A58F79] mb-3">
-                  OUR RECENT WORK
+                  FEATURED LISTINGS
                 </p>
                 <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium text-[#302820] leading-tight">
-                  Spaces We&apos;ve Transformed
+                  Premier Properties &amp; Developments
                 </h2>
               </div>
 
               <div
                 className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F8F5F0] border border-[#E8DFD3] rounded-xl"
                 role="tablist"
-                aria-label="Filter projects by category"
+                aria-label="Filter properties by category"
               >
-                {PROJECT_FILTERS.map((tab) => {
+                {PROPERTY_FILTERS.map((tab) => {
                   const active = activeFilter === tab;
                   return (
                     <button
@@ -261,43 +259,47 @@ export default function HomePage() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-            {filteredProjects.map((project, idx) => (
-              <Reveal key={project.slug} delay={Math.min(idx * 0.05, 0.2)}>
+            {filteredProperties.map((property, idx) => (
+              <Reveal key={property.slug} delay={Math.min(idx * 0.05, 0.2)}>
                 <Link
-                  to={`/projects/${project.slug}`}
+                  to={`/properties/${property.slug}`}
                   className={`group block h-full rounded-xl overflow-hidden bg-[#F8F5F0] border border-[#E8DFD3] ${
-                    idx === 0 && activeFilter === 'All Projects' ? 'md:col-span-2 lg:col-span-2' : ''
+                    idx === 0 && activeFilter === 'All Properties' ? 'md:col-span-2 lg:col-span-2' : ''
                   }`}
                 >
                   <div
                     className={`overflow-hidden bg-[#F2EAE0] ${
-                      idx === 0 && activeFilter === 'All Projects'
+                      idx === 0 && activeFilter === 'All Properties'
                         ? 'aspect-[16/9]'
                         : 'aspect-[4/3]'
                     }`}
                   >
                     <ImageWithFallback
-                      src={project.heroImage}
-                      alt={`${project.title} in ${project.location}`}
+                      src={property.heroImage}
+                      alt={`${property.title} in ${property.location}`}
                       className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
                   <div className="p-6">
-                    <div className="flex items-center gap-2 text-xs text-[#6B5B4D] mb-2">
-                      <span>{project.location}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{project.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">{project.area}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B5B4D] mb-2">
+                      <span>
+                        {property.location} · {property.titleStatus}
+                      </span>
+                      <span className="font-semibold text-[#302820] tabular-nums">
+                        {property.price}
+                      </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-4">
                       <h3 className="font-serif-display text-2xl font-semibold text-[#302820] group-hover:text-[#6B5B4D] transition-colors">
-                        {project.title}
+                        {property.title}
                       </h3>
                       <ArrowRight className="w-4 h-4 text-[#A58F79] shrink-0 group-hover:translate-x-1 transition-transform" />
                     </div>
+                    <p className="text-xs text-[#A58F79] font-medium mt-1 tabular-nums">
+                      {property.area} · {property.deliveryStatus}
+                    </p>
                     <p className="text-sm text-[#6B5B4D] leading-relaxed mt-2 line-clamp-2">
-                      {project.summary}
+                      {property.summary}
                     </p>
                   </div>
                 </Link>
@@ -307,46 +309,46 @@ export default function HomePage() {
 
           <div className="mt-10 text-center">
             <Link
-              to="/projects"
+              to="/properties"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg border border-[#302820] text-[#302820] text-sm font-semibold hover:bg-[#302820] hover:text-[#F8F5F0] transition-colors"
             >
-              <span>Explore Full Portfolio</span>
+              <span>Browse All Properties</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 5. FIND YOUR PERFECT INTERIOR STYLE */}
+      {/* 5. EXPLORE BY PROPERTY TYPE */}
       <section className="bg-[#F2EAE0] py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#6B5B4D] mb-3">
-                  DESIGN AESTHETICS
+                  PROPERTY CATEGORIES
                 </p>
                 <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium text-[#302820]">
-                  Find Your Perfect Interior Style
+                  Find the Right Property For Your Goals
                 </h2>
               </div>
               <p className="text-sm text-[#5A4D41] max-w-md">
-                Explore curated architectural directions we tailor for Lagos residences and
-                executive spaces.
+                Explore curated asset classes across Lagos’s highest-performing residential and
+                commercial corridors.
               </p>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {INTERIOR_STYLES.map((style, index) => (
-              <Reveal key={style.id} delay={index * 0.04}>
+            {PROPERTY_CATEGORIES.map((category, index) => (
+              <Reveal key={category.id} delay={index * 0.04}>
                 <Link
-                  to={`/projects?style=${encodeURIComponent(style.title)}`}
+                  to={`/properties?type=${encodeURIComponent(category.title)}`}
                   className="group relative block aspect-[3/4] rounded-xl overflow-hidden bg-[#302820]"
                 >
                   <ImageWithFallback
-                    src={style.image}
-                    alt={`${style.title} interior design style`}
+                    src={category.image}
+                    alt={`${category.title} in Lagos`}
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div
@@ -355,10 +357,10 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <h3 className="font-serif-display text-xl font-semibold text-[#F8F5F0] leading-snug">
-                      {style.title}
+                      {category.title}
                     </h3>
                     <p className="text-xs text-[#F2EAE0]/85 mt-1.5 leading-relaxed">
-                      {style.subtitle}
+                      {category.subtitle}
                     </p>
                   </div>
                 </Link>
@@ -373,43 +375,42 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           <Reveal className="lg:col-span-6 flex flex-col justify-center">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A58F79] mb-3">
-              ABOUT TIMEGOLD
+              ABOUT NEWAGE HOME PROPERTY INVESTMENT
             </p>
             <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium text-[#302820] leading-[1.12] mb-6">
-              Creating Beautiful Spaces. Building Lasting Impressions.
+              Trusted Property Advisors. Strategic Real Estate Investments.
             </h2>
             <div className="space-y-4 text-base text-[#5A4D41] leading-relaxed mb-8">
               <p>
-                Headquartered in Lagos, Nigeria, TIMEGOLD BUILDING &amp; INTERIOR DECORATION
-                bridges structural construction expertise with refined international interior
-                design. We partner with homeowners, corporate executives, and property
-                developers to turn architectural visions into calm, enduring spaces.
+                Headquartered in Lagos, Nigeria, Newage Home Property Investment helps families,
+                corporate organizations, and diaspora investors acquire verified homes,
+                commercial buildings, and high-growth investment land with confidence.
               </p>
               <p>
-                Our approach combines rigorous site engineering, disciplined material
-                selection, and an obsessive attention to proportion—ensuring every POP ceiling
-                line, stone countertop, and custom furniture piece feels cohesive from day one.
+                Every asset we represent undergoes strict title verification, structural
+                inspection, and neighbourhood yield analysis—ensuring your real estate capital
+                delivers both security today and strong appreciation tomorrow.
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-6 py-6 border-y border-[#D8C2A5]/60 mb-8">
               <div>
                 <p className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#302820]">
-                  <AnimatedCounter target={85} suffix="+" />
+                  <AnimatedCounter target={120} suffix="+" />
                 </p>
-                <p className="text-xs text-[#6B5B4D] mt-1">Spaces Completed</p>
+                <p className="text-xs text-[#6B5B4D] mt-1">Properties Closed</p>
               </div>
               <div>
                 <p className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#302820]">
                   <AnimatedCounter target={10} suffix="+" />
                 </p>
-                <p className="text-xs text-[#6B5B4D] mt-1">Years Craftsmanship</p>
+                <p className="text-xs text-[#6B5B4D] mt-1">Years Market Expertise</p>
               </div>
               <div>
                 <p className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#302820]">
                   <AnimatedCounter target={100} suffix="%" />
                 </p>
-                <p className="text-xs text-[#6B5B4D] mt-1">Dedicated Supervision</p>
+                <p className="text-xs text-[#6B5B4D] mt-1">Title Due Diligence</p>
               </div>
             </div>
 
@@ -427,8 +428,8 @@ export default function HomePage() {
           <Reveal delay={0.1} className="lg:col-span-6">
             <div className="h-full min-h-[380px] lg:min-h-[520px] rounded-2xl overflow-hidden bg-[#F2EAE0] border border-[#E8DFD3]">
               <ImageWithFallback
-                src={IMAGES.africanContemporary}
-                alt="TIMEGOLD warm contemporary interior living space in Lagos"
+                src={IMAGES.luxuryVilla}
+                alt="Luxury detached pool villa in Lekki by Newage Home Property Investment"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -442,10 +443,10 @@ export default function HomePage() {
           <Reveal>
             <div className="max-w-2xl mb-14">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A58F79] mb-3">
-                THE TIMEGOLD STANDARD
+                THE NEWAGE STANDARD
               </p>
               <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium text-[#302820]">
-                Why Discerning Clients Choose TIMEGOLD
+                Why Discerning Investors Choose Newage Home Property Investment
               </h2>
             </div>
           </Reveal>
@@ -485,7 +486,7 @@ export default function HomePage() {
                 What Our Clients Say
               </h2>
               <p className="text-xs text-[#6B5B4D] mt-2">
-                Illustrative sample client feedback representing typical Lagos commissions.
+                Illustrative sample client feedback representing typical Lagos real estate transactions.
               </p>
             </div>
           </Reveal>

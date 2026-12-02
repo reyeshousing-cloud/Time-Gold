@@ -13,7 +13,7 @@ export default function NotFoundPage() {
           This Space Has Moved or Does Not Exist
         </h1>
         <p className="text-base text-[#6B5B4D] mb-8">
-          Return to the TIMEGOLD homepage or explore our services and Lagos portfolio.
+          Return to the Newage Home Property Investment homepage or browse our verified Lagos properties.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Link
@@ -24,10 +24,10 @@ export default function NotFoundPage() {
             <span>Back to Home</span>
           </Link>
           <Link
-            to="/projects"
+            to="/properties"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#302820] text-[#302820] text-sm font-semibold hover:bg-[#F2EAE0] transition-colors"
           >
-            <span>View Our Projects</span>
+            <span>Browse Properties</span>
           </Link>
         </div>
       </section>

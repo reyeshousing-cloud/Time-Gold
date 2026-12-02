@@ -5,7 +5,7 @@ import {
   ArrowRight,
   MapPin,
   Maximize2,
-  Clock,
+  ShieldCheck,
   CheckCircle2,
   MessageCircle,
 } from 'lucide-react';
@@ -16,74 +16,79 @@ import CtaBanner from '../components/CtaBanner';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
-  const project = PROJECTS.find((p) => p.slug === slug);
-  const [activeImage, setActiveImage] = useState(project ? project.heroImage : '');
+  const property = PROJECTS.find((p) => p.slug === slug);
+  const [activeImage, setActiveImage] = useState(property ? property.heroImage : '');
 
   useEffect(() => {
-    if (project) {
-      setActiveImage(project.heroImage);
+    if (property) {
+      setActiveImage(property.heroImage);
     }
-  }, [project]);
+  }, [property]);
 
-  if (!project) {
+  if (!property) {
     return (
       <PageTransition>
         <div className="max-w-4xl mx-auto px-4 py-24 text-center">
           <h1 className="font-serif-display text-4xl text-[#302820] mb-4">
-            Project Not Found
+            Property Not Found
           </h1>
           <p className="text-[#6B5B4D] mb-8">
-            We could not find that project in our portfolio archive.
+            We could not find that property in our current portfolio.
           </p>
           <Link
-            to="/projects"
+            to="/properties"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#302820] text-[#F8F5F0] text-sm font-semibold"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Our Projects</span>
+            <span>Back to Properties</span>
           </Link>
         </div>
       </PageTransition>
     );
   }
 
-  const currentIdx = PROJECTS.findIndex((p) => p.slug === project.slug);
-  const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+  const currentIdx = PROJECTS.findIndex((p) => p.slug === property.slug);
+  const nextProperty = PROJECTS[(currentIdx + 1) % PROJECTS.length];
 
   return (
     <PageTransition>
       <section className="bg-[#F2EAE0] border-b border-[#D8C2A5]/45 py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
-            to="/projects"
+            to="/properties"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#6B5B4D] hover:text-[#302820] mb-6"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>All Projects</span>
+            <span>All Properties</span>
           </Link>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A58F79] mb-2">
-                {project.category} · {project.style}
+                {property.category} · {property.propertyType}
               </p>
               <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-medium text-[#302820] leading-[1.08]">
-                {project.title}
+                {property.title}
               </h1>
             </div>
-            <div className="flex flex-wrap items-center gap-6 text-sm text-[#5A4D41] tabular-nums">
-              <span className="inline-flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#A58F79]" />
-                {project.location}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Maximize2 className="w-4 h-4 text-[#A58F79]" />
-                {project.area}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#A58F79]" />
-                {project.duration}
-              </span>
+            <div className="flex flex-col sm:items-end gap-2">
+              <p className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#302820] tabular-nums">
+                {property.price}
+              </p>
+              <div className="flex flex-wrap items-center gap-5 text-sm text-[#5A4D41] tabular-nums">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[#A58F79]" />
+                  {property.location}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Maximize2 className="w-4 h-4 text-[#A58F79]" />
+                  {property.area}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#A58F79]" />
+                  {property.titleStatus}
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -93,16 +98,16 @@ export default function ProjectDetailPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="rounded-2xl overflow-hidden bg-[#FFFFFF] border border-[#E8DFD3] aspect-[16/9] mb-4">
           <ImageWithFallback
-            src={activeImage || project.heroImage}
-            alt={project.title}
+            src={activeImage || property.heroImage}
+            alt={property.title}
             loading="eager"
             className="w-full h-full object-cover"
           />
         </div>
 
-        {project.gallery.length > 1 && (
+        {property.gallery.length > 1 && (
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 mb-14">
-            {project.gallery.map((imgUrl, idx) => (
+            {property.gallery.map((imgUrl, idx) => (
               <button
                 key={`${imgUrl}-${idx}`}
                 type="button"
@@ -115,7 +120,7 @@ export default function ProjectDetailPage() {
               >
                 <ImageWithFallback
                   src={imgUrl}
-                  alt={`${project.title} view ${idx + 1}`}
+                  alt={`${property.title} view ${idx + 1}`}
                   className="w-full h-full object-cover"
                 />
               </button>
@@ -123,41 +128,41 @@ export default function ProjectDetailPage() {
           </div>
         )}
 
-        {/* Case Study Details */}
+        {/* Property Overview & Investment Summary */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <Reveal className="lg:col-span-7 space-y-8">
             <div>
               <h2 className="font-serif-display text-3xl font-medium text-[#302820] mb-3">
-                Project Overview
+                Property Overview
               </h2>
-              <p className="text-base text-[#5A4D41] leading-relaxed">{project.summary}</p>
+              <p className="text-base text-[#5A4D41] leading-relaxed">{property.summary}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[#E8DFD3]">
               <div>
                 <h3 className="font-serif-display text-2xl font-semibold text-[#302820] mb-2">
-                  The Brief &amp; Challenge
+                  Market Context
                 </h3>
                 <p className="text-sm text-[#6B5B4D] leading-relaxed">
-                  {project.challenge}
+                  {property.challenge}
                 </p>
               </div>
               <div>
                 <h3 className="font-serif-display text-2xl font-semibold text-[#302820] mb-2">
-                  TIMEGOLD Solution
+                  Investment Advantage
                 </h3>
                 <p className="text-sm text-[#6B5B4D] leading-relaxed">
-                  {project.solution}
+                  {property.solution}
                 </p>
               </div>
             </div>
 
             <div className="pt-6 border-t border-[#E8DFD3]">
               <h3 className="font-serif-display text-2xl font-semibold text-[#302820] mb-4">
-                Key Architectural &amp; Interior Highlights
+                Key Features &amp; Documentation
               </h3>
               <ul className="space-y-3">
-                {project.highlights.map((item) => (
+                {property.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#5A4D41]">
                     <CheckCircle2 className="w-5 h-5 text-[#A58F79] shrink-0 mt-0.5" />
                     <span>{item}</span>
@@ -170,46 +175,46 @@ export default function ProjectDetailPage() {
           <Reveal delay={0.08} className="lg:col-span-5">
             <div className="bg-[#FFFFFF] rounded-2xl border border-[#E8DFD3] p-8 space-y-6">
               <h3 className="font-serif-display text-2xl font-semibold text-[#302820]">
-                Project Specifications
+                Property Specifications
               </h3>
               <dl className="divide-y divide-[#F2EAE0] text-sm">
                 <div className="py-3 flex justify-between gap-4">
+                  <dt className="text-[#6B5B4D]">Asking Price</dt>
+                  <dd className="font-semibold text-[#302820] text-right tabular-nums">{property.price}</dd>
+                </div>
+                <div className="py-3 flex justify-between gap-4">
                   <dt className="text-[#6B5B4D]">Location</dt>
-                  <dd className="font-medium text-[#302820] text-right">{project.location}</dd>
+                  <dd className="font-medium text-[#302820] text-right">{property.location}</dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#6B5B4D]">Category</dt>
-                  <dd className="font-medium text-[#302820] text-right">{project.category}</dd>
+                  <dt className="text-[#6B5B4D]">Property Type</dt>
+                  <dd className="font-medium text-[#302820] text-right">{property.propertyType}</dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#6B5B4D]">Design Style</dt>
-                  <dd className="font-medium text-[#302820] text-right">{project.style}</dd>
+                  <dt className="text-[#6B5B4D]">Title Document</dt>
+                  <dd className="font-medium text-[#302820] text-right">{property.titleStatus}</dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#6B5B4D]">Floor Area</dt>
-                  <dd className="font-medium text-[#302820] text-right tabular-nums">{project.area}</dd>
+                  <dt className="text-[#6B5B4D]">Size &amp; Layout</dt>
+                  <dd className="font-medium text-[#302820] text-right tabular-nums">{property.area}</dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#6B5B4D]">Delivery Timeline</dt>
-                  <dd className="font-medium text-[#302820] text-right tabular-nums">{project.duration}</dd>
-                </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#6B5B4D]">Completion Year</dt>
-                  <dd className="font-medium text-[#302820] text-right tabular-nums">{project.year}</dd>
+                  <dt className="text-[#6B5B4D]">Availability</dt>
+                  <dd className="font-medium text-[#302820] text-right">{property.deliveryStatus}</dd>
                 </div>
               </dl>
 
               <div className="pt-2 space-y-3">
                 <Link
-                  to="/contact"
+                  to={`/contact?service=${encodeURIComponent('Property Sales & Acquisitions')}`}
                   className="w-full py-3.5 px-5 rounded-lg bg-[#302820] text-[#F8F5F0] text-sm font-semibold hover:bg-[#463B30] transition-colors flex items-center justify-center gap-2"
                 >
-                  <span>Commission a Similar Space</span>
+                  <span>Schedule Private Inspection</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href={getWhatsAppUrl(
-                    `Hello TIMEGOLD, I loved the ${project.title} project and would like to discuss a similar commission.`
+                    `Hello Newage Home Property Investment, I am interested in ${property.title} (${property.price}) in ${property.location}. I would like to book an inspection.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -223,21 +228,21 @@ export default function ProjectDetailPage() {
           </Reveal>
         </div>
 
-        {/* Next Project Link */}
+        {/* Next Property Link */}
         <div className="mt-16 pt-10 border-t border-[#E8DFD3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-[#A58F79] mb-1">
-              Next Project
+              Next Listing
             </p>
             <p className="font-serif-display text-2xl font-semibold text-[#302820]">
-              {nextProject.title}
+              {nextProperty.title} · {nextProperty.price}
             </p>
           </div>
           <Link
-            to={`/projects/${nextProject.slug}`}
+            to={`/properties/${nextProperty.slug}`}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#302820] text-[#302820] text-sm font-semibold hover:bg-[#302820] hover:text-[#F8F5F0] transition-colors"
           >
-            <span>View Project</span>
+            <span>View Property</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

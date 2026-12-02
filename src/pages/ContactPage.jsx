@@ -93,7 +93,7 @@ export default function ContactPage() {
     } catch {
       setStatus('error');
       setSubmitError(
-        'Could not reach our studio server. Please reach us directly on WhatsApp or call 07067624349.'
+        `Could not reach our advisory server. Please reach us directly on WhatsApp or call ${BRAND.phoneDisplay}.`
       );
     }
   };
@@ -121,11 +121,11 @@ export default function ContactPage() {
               GET IN TOUCH
             </p>
             <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-medium text-[#302820] leading-[1.08] max-w-3xl mb-5">
-              Start a Conversation About Your Space
+              Start a Conversation About Your Next Property
             </h1>
             <p className="text-base sm:text-lg text-[#5A4D41] max-w-2xl leading-relaxed">
-              Reach our Lagos building and interior decoration studio to schedule a site
-              consultation, request a project estimate, or speak directly with our team.
+              Reach our Lagos real estate and investment advisory desk to schedule a private
+              inspection, verify a property title, or discuss investment options.
             </p>
           </Reveal>
         </div>
@@ -139,7 +139,7 @@ export default function ContactPage() {
             <div className="bg-[#FFFFFF] rounded-2xl border border-[#E8DFD3] p-8 space-y-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A58F79] mb-1">
-                  STUDIO DETAILS
+                  OFFICE DETAILS
                 </p>
                 <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#302820]">
                   {BRAND.name}
@@ -204,7 +204,7 @@ export default function ContactPage() {
                     <p className="text-xs text-[#A58F79] uppercase tracking-wider font-medium">
                       Consultation Hours
                     </p>
-                    <p className="text-sm font-medium text-[#302820]">{BRAND.studioHours}</p>
+                    <p className="text-sm font-medium text-[#302820]">{BRAND.officeHours}</p>
                   </div>
                 </div>
               </div>
@@ -227,7 +227,7 @@ export default function ContactPage() {
               <div className="p-6 border-b border-[#F2EAE0] flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A58F79]">
-                    STUDIO MAP
+                    OFFICE LOCATION
                   </p>
                   <h3 className="font-serif-display text-xl font-semibold text-[#302820]">
                     Lagos, Nigeria Service Hub
@@ -265,7 +265,7 @@ export default function ContactPage() {
                 <div className="relative z-10 bg-white/95 border border-[#D8C2A5] rounded-xl px-6 py-4 shadow-sm max-w-xs">
                   <MapPin className="w-6 h-6 text-[#302820] mx-auto mb-2" />
                   <p className="font-serif-display text-lg font-semibold text-[#302820]">
-                    TIMEGOLD Studio · Lagos
+                    Newage Office · Lagos
                   </p>
                   <p className="text-xs text-[#6B5B4D] mt-1">
                     Site visits by appointment across Victoria Island, Ikoyi, Lekki &amp; Ikeja.
@@ -279,14 +279,14 @@ export default function ContactPage() {
           <Reveal delay={0.08} className="lg:col-span-7">
             <div className="bg-[#FFFFFF] rounded-2xl border border-[#E8DFD3] p-8 sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A58F79] mb-2">
-                PROJECT ENQUIRY FORM
+                PROPERTY ENQUIRY FORM
               </p>
               <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#302820] mb-3">
-                Request a Consultation or Quote
+                Book a Private Viewing or Consultation
               </h2>
               <p className="text-sm text-[#6B5B4D] mb-8 leading-relaxed">
-                Share your project details below. Our studio desk reviews every enquiry and
-                follows up by phone or WhatsApp.
+                Share your property preferences or investment criteria below. Our advisory desk
+                reviews every enquiry and responds promptly by phone or WhatsApp.
               </p>
 
               {status === 'success' && serverResponse ? (
@@ -309,7 +309,7 @@ export default function ContactPage() {
                   <div className="flex flex-wrap gap-3 pt-2">
                     <a
                       href={getWhatsAppUrl(
-                        `Hello TIMEGOLD, I just submitted an enquiry (Ref: ${serverResponse.referenceId}) for ${form.service}. My name is ${form.name}.`
+                        `Hello Newage Home Property Investment, I just submitted an enquiry (Ref: ${serverResponse.referenceId}) for ${form.service}. My name is ${form.name}.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -435,14 +435,14 @@ export default function ContactPage() {
                       htmlFor="contact-message"
                       className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#302820] mb-2"
                     >
-                      Project Details &amp; Location *
+                      Property Criteria &amp; Preferred Location *
                     </label>
                     <textarea
                       id="contact-message"
                       rows={5}
                       value={form.message}
                       onChange={handleChange('message')}
-                      placeholder="Tell us about your property location in Lagos, room count or building scope, and desired timeline..."
+                      placeholder="Tell us your preferred Lagos neighbourhood (Ikoyi, VI, Lekki, Ikeja), property type, budget range, or desired viewing date..."
                       className={`w-full px-4 py-3 rounded-lg bg-[#F8F5F0] border text-sm text-[#302820] placeholder-[#A58F79] focus:outline-none focus:ring-2 focus:ring-[#A58F79] ${
                         errors.message ? 'border-[#8B3A3A]' : 'border-[#E8DFD3]'
                       }`}

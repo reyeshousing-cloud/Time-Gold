@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ShieldCheck,
-  Sparkles,
+  TrendingUp,
   Users,
-  Ruler,
+  FileCheck2,
   HeartHandshake,
-  CalendarCheck,
+  KeyRound,
 } from 'lucide-react';
 import { IMAGES, WHY_CHOOSE_US } from '../data/siteData';
 import ImageWithFallback from '../components/ImageWithFallback';
@@ -16,11 +16,11 @@ import CtaBanner from '../components/CtaBanner';
 
 const WHY_ICONS = {
   ShieldCheck,
-  Sparkles,
+  TrendingUp,
   Users,
-  Ruler,
+  FileCheck2,
   HeartHandshake,
-  CalendarCheck,
+  KeyRound,
 };
 
 export default function AboutPage() {
@@ -34,12 +34,12 @@ export default function AboutPage() {
               OUR STORY · LAGOS, NIGERIA
             </p>
             <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-medium text-[#302820] leading-[1.08] max-w-4xl mb-6">
-              Creating Beautiful Spaces. Building Lasting Impressions.
+              Trusted Property Advisors. Strategic Real Estate Investments.
             </h1>
             <p className="text-base sm:text-lg text-[#5A4D41] max-w-2xl leading-relaxed">
-              TIMEGOLD BUILDING &amp; INTERIOR DECORATION is a multidisciplinary Lagos
-              practice dedicated to architectural construction, refined interior decoration,
-              and enduring craftsmanship.
+              Newage Home Property Investment is a Lagos-based real estate brokerage,
+              development, and property investment advisory firm built on verified titles,
+              market clarity, and long-term asset value.
             </p>
           </Reveal>
         </div>
@@ -51,8 +51,8 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-6">
             <div className="h-full min-h-[380px] rounded-2xl overflow-hidden bg-[#F2EAE0] border border-[#E8DFD3]">
               <ImageWithFallback
-                src={IMAGES.heroLiving}
-                alt="TIMEGOLD luxury living room craft in Lagos"
+                src={IMAGES.heroEstate}
+                alt="Luxury residential estate curated by Newage Home Property Investment in Lagos"
                 loading="eager"
                 className="w-full h-full object-cover"
               />
@@ -61,44 +61,43 @@ export default function AboutPage() {
 
           <Reveal delay={0.08} className="lg:col-span-6 flex flex-col justify-center space-y-6">
             <h2 className="font-serif-display text-3xl sm:text-4xl font-medium text-[#302820] leading-tight">
-              Where Structural Integrity Meets Quiet Luxury
+              Making Lagos Real Estate Transparent, Secure &amp; Rewarding
             </h2>
             <p className="text-base text-[#5A4D41] leading-relaxed">
-              Too often, property owners must manage separate contractors for structural
-              building works and interior decoration—leading to mismatched finishes, late
-              lighting compromises, and avoidable delays. TIMEGOLD was founded to unify both
-              disciplines under one accountable studio.
+              Acquiring property in Nigeria requires more than browsing attractive photos—it
+              demands verified land registry documentation, structural integrity, and an
+              honest understanding of neighbourhood appreciation and rental demand.
             </p>
             <p className="text-base text-[#5A4D41] leading-relaxed">
-              From reinforced foundations and weather-resilient facades in Lekki to custom
-              walnut joinery, POP cove ceilings, and bespoke soft furnishings in Ikoyi and
-              Victoria Island, our engineers, artisans, and interior designers collaborate
-              from blueprint to final cushion placement.
+              From family villas in Old Ikoyi and terrace communities in Lekki Phase 1 to
+              Grade-A commercial buildings in Victoria Island and titled investment plots,
+              Newage Home Property Investment bridges brokerage, legal due diligence, and
+              ongoing property management under one trusted roof.
             </p>
             <p className="text-base text-[#5A4D41] leading-relaxed">
-              Every project is guided by three commitments: honest material quality,
-              disciplined site supervision, and spaces tailored around how you truly live
-              and work.
+              Every transaction is anchored on three pillars: 100% title verification,
+              transparent pricing and documentation, and responsive support for both local and
+              diaspora buyers.
             </p>
 
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#D8C2A5]/60">
               <div>
                 <p className="font-serif-display text-3xl font-semibold text-[#302820]">
-                  <AnimatedCounter target={85} suffix="+" />
+                  <AnimatedCounter target={120} suffix="+" />
                 </p>
-                <p className="text-xs text-[#6B5B4D] mt-1">Projects Delivered</p>
+                <p className="text-xs text-[#6B5B4D] mt-1">Properties Closed</p>
               </div>
               <div>
                 <p className="font-serif-display text-3xl font-semibold text-[#302820]">
                   <AnimatedCounter target={10} suffix="+" />
                 </p>
-                <p className="text-xs text-[#6B5B4D] mt-1">Years Experience</p>
+                <p className="text-xs text-[#6B5B4D] mt-1">Years Market Expertise</p>
               </div>
               <div>
                 <p className="font-serif-display text-3xl font-semibold text-[#302820]">
-                  <AnimatedCounter target={8} />
+                  <AnimatedCounter target={100} suffix="%" />
                 </p>
-                <p className="text-xs text-[#6B5B4D] mt-1">Core Disciplines</p>
+                <p className="text-xs text-[#6B5B4D] mt-1">Title Due Diligence</p>
               </div>
             </div>
           </Reveal>
@@ -114,7 +113,7 @@ export default function AboutPage() {
                 OUR PRINCIPLES
               </p>
               <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium text-[#302820]">
-                The Pillars Behind Every Commission
+                The Pillars Behind Every Transaction
               </h2>
             </div>
           </Reveal>
@@ -142,14 +141,14 @@ export default function AboutPage() {
 
           <div className="mt-14 pt-10 border-t border-[#E8DFD3] flex flex-wrap items-center justify-between gap-6">
             <p className="font-serif-display text-2xl text-[#302820]">
-              Explore how we translate these standards into finished homes and offices.
+              Explore verified residential and commercial opportunities currently available.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/projects"
+                to="/properties"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#302820] text-[#F8F5F0] text-sm font-semibold hover:bg-[#463B30] transition-colors"
               >
-                <span>View Portfolio</span>
+                <span>Browse Properties</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link

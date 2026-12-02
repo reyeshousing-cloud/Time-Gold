@@ -35,7 +35,7 @@ async function startServer() {
       return res.status(400).json({ error: 'Please share a brief overview of your project (at least 10 characters).' });
     }
 
-    const referenceId = `TG-${Date.now().toString(36).toUpperCase()}`;
+    const referenceId = `NHP-${Date.now().toString(36).toUpperCase()}`;
     const record = {
       referenceId,
       name: name.trim(),
@@ -51,7 +51,7 @@ async function startServer() {
       success: true,
       referenceId,
       submittedAt: record.submittedAt,
-      message: 'Your enquiry has been recorded by our Lagos studio desk.',
+      message: 'Your enquiry has been recorded by our Lagos advisory desk.',
     });
   });
 
@@ -75,7 +75,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`TIMEGOLD server listening on http://localhost:${PORT}`);
+    console.log(`Newage Home Property Investment server listening on http://localhost:${PORT}`);
   });
 }
 

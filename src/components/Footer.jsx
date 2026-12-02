@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, MessageCircle, Instagram, Linkedin, Facebook } from 'lucide-react';
 import { BRAND, SERVICES, getWhatsAppUrl } from '../data/siteData';
-import { TimegoldMark } from './Navbar';
+import { NewageMark } from './Navbar';
 
 export default function Footer() {
   return (
@@ -11,26 +11,26 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="inline-flex items-center gap-3">
-              <TimegoldMark light />
+              <NewageMark light />
               <div>
-                <span className="font-serif-display text-2xl font-semibold tracking-[0.12em] text-[#F8F5F0] block leading-none">
-                  TIMEGOLD
+                <span className="font-serif-display text-2xl font-semibold tracking-[0.14em] text-[#F8F5F0] block leading-none">
+                  NEWAGE
                 </span>
-                <span className="text-[11px] tracking-[0.18em] uppercase text-[#D8C2A5] mt-1 block">
-                  Building &amp; Interior Decoration
+                <span className="text-[10px] tracking-[0.2em] uppercase text-[#D8C2A5] mt-1.5 block">
+                  Home Property Investment
                 </span>
               </div>
             </Link>
             <p className="text-sm text-[#D8C2A5]/90 leading-relaxed max-w-sm">
-              Lagos-based building construction, luxury interior decoration, and architectural
-              space transformation crafted with enduring materials and disciplined artistry.
+              Lagos-based real estate brokerage, residential development, and strategic property
+              investment advisory delivering verified titles and lasting asset value.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp TIMEGOLD"
+                aria-label="WhatsApp Newage Home Property Investment"
                 className="w-10 h-10 rounded-lg border border-[#A58F79]/40 flex items-center justify-center text-[#F8F5F0] hover:bg-[#D8C2A5] hover:text-[#302820] hover:border-[#D8C2A5] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -82,8 +82,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/projects" className="hover:text-white transition-colors">
-                  Our Projects
+                <Link to="/properties" className="hover:text-white transition-colors">
+                  Properties
                 </Link>
               </li>
               <li>
@@ -126,7 +126,7 @@ export default function Footer() {
           {/* Contact Information */}
           <div className="lg:col-span-3">
             <h3 className="font-serif-display text-lg font-semibold text-[#F8F5F0] mb-4">
-              Studio Contact
+              Office Contact
             </h3>
             <ul className="space-y-3.5 text-sm text-[#D8C2A5]/90">
               <li className="flex items-start gap-3">
@@ -138,7 +138,7 @@ export default function Footer() {
                   >
                     {BRAND.phoneDisplay}
                   </a>
-                  <p className="text-xs text-[#A58F79] mt-0.5">{BRAND.studioHours}</p>
+                  <p className="text-xs text-[#A58F79] mt-0.5">{BRAND.officeHours}</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -170,8 +170,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 pt-8 border-t border-[#A58F79]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D8C2A5]/75">
-          <p>© 2026 TIMEGOLD BUILDING &amp; INTERIOR DECORATION. All Rights Reserved.</p>
-          <p>Lagos, Nigeria · Luxury Architecture &amp; Interior Craft</p>
+          <p>© 2026 Newage Home Property Investment. All Rights Reserved.</p>
+          <p>Lagos, Nigeria · Real Estate &amp; Property Investment</p>
         </div>
       </div>
     </footer>
